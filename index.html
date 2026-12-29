@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Y8Y Digital — Studio Web & Tech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F8FAFC;
+      --surface-blue: #EFF6FF;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #475569;
+      --blue: #2563EB;
+      --blue-dark: #1D4ED8;
+      --blue-soft: #DBEAFE;
+      --green: #16A34A;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .brand {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--blue);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-whatsapp { background: var(--green); color: #fff; }
+    .btn-whatsapp:hover { filter: brightness(0.94); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+      background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 70%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      line-height: 1.12;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin-bottom: 24px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .hero-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card h3 { font-size: 1.05rem; margin-bottom: 12px; }
+    .stat-list { display: grid; gap: 12px; }
+    .stat-item {
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .stat-item strong { display: block; font-size: 1.15rem; color: var(--blue); }
+    .stat-item span { font-size: 0.88rem; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .section-head p { color: var(--muted); max-width: 560px; }
+
+    /* Filters */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    /* Portfolio grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+    }
+    .card-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-blue);
+      color: var(--blue-dark);
+    }
+    .tag-demo {
+      background: #DCFCE7;
+      color: #166534;
+    }
+    .card h3 { font-size: 1.12rem; margin-top: 8px; }
+    .card p { color: var(--muted); font-size: 0.93rem; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Pricing */
+    .bg-soft { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .price-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .price-card.featured { border: 2px solid var(--blue); }
+    .price { font-size: 2rem; font-weight: 800; color: var(--blue); }
+    .price-card ul { list-style: none; display: grid; gap: 8px; color: var(--muted); font-size: 0.95rem; }
+    .price-card li::before { content: "✓ "; color: var(--blue); font-weight: 700; }
+
+    /* Process */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .step {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--blue);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    /* Contact & Footer */
+    .contact-box {
+      background: var(--surface-blue);
+      border: 1px solid var(--blue-soft);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 920px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+    .modal-header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #fff;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .modal-body { padding: 22px; }
+    .modal-footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Demo UI inside modal */
+    .demo-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background: var(--surface);
+    }
+    .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
+    .demo-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; background: #fff; border-radius: 10px; overflow: hidden; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.9rem; }
+    .badge-status { padding: 3px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .paid { background: #DCFCE7; color: #166534; }
+    .pending { background: #FEF3C7; color: #92400E; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .grid-2, .steps { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-badge">Y8Y</span>
+        <span>Y8Y Digital</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#portfolio">Projets & Démos</a>
+        <a href="#offres">Offres</a>
+        <a href="#methode">Méthode</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-whatsapp" target="_blank" rel="noopener" href="https://wa.me/221774952462?text=Bonjour%20Y8Y%20Digital%2C%20je%20souhaite%20discuter%20d%27un%20site%20web.">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill">Studio Web & Tech • Livraison 5 à 10 jours</div>
+        <h1>Des sites rapides, propres et orientés vente sur WhatsApp.</h1>
+        <p>Y8Y Digital conçoit des sites vitrines, catalogues produits et mini-applications web en FCFA pour les entrepreneurs, commerçants, PME et cabinets.</p>
+        <div class="hero-cta">
+          <a href="#portfolio" class="btn btn-primary">Voir les démos interactives</a>
+          <a class="btn btn-outline" target="_blank" rel="noopener" href="https://wa.me/221774952462?text=Bonjour%20Y8Y%20Digital%2C%20je%20veux%20une%20maquette%20gratuite%20avant%20engagement.">Demander une maquette gratuite</a>
+        </div>
+        <div class="hero-meta">
+          <span>✉️ motivationy8y@gmail.com</span>
+          <span>📱 +221 77 495 24 62</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Objectif clarté & confiance</h3>
+        <div class="stat-list">
+          <div class="stat-item">
+            <strong>5 – 10 jours</strong>
+            <span>Délai moyen de conception et mise en ligne</span>
+          </div>
+          <div class="stat-item">
+            <strong>75 000 – 100 000 FCFA</strong>
+            <span>Tarifs transparents avec acompte 50 %</span>
+          </div>
+          <div class="stat-item">
+            <strong>100 % Mobile + WhatsApp</strong>
+            <span>Commande, devis et réservation directe</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Portfolio & Prototypes cliquables</h2>
+          <p>Testez nos 4 démos interactives directement dans la page sans quitter le site.</p>
+        </div>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="all">Tous</button>
+        <button class="filter-btn" data-filter="vitrine">Site Vitrine</button>
+        <button class="filter-btn" data-filter="catalogue">Catalogue Produits</button>
+        <button class="filter-btn" data-filter="cabinet">Cabinet / PME</button>
+        <button class="filter-btn" data-filter="app">Mini-app Web</button>
+      </div>
+
+      <div class="grid-3" id="projects-grid"></div>
+    </div>
+  </section>
+
+  <section id="offres" class="bg-soft">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Offres transparentes en FCFA</h2>
+          <p>Maquette gratuite avant engagement, puis acompte de 50 % au démarrage.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="price-card">
+          <div>
+            <span class="tag">Pack Essentiel</span>
+            <h3 style="margin-top:10px;">Site Vitrine</h3>
+          </div>
+          <div class="price">75 000 FCFA</div>
+          <ul>
+            <li>Landing / vitrine responsive (3–4 sections)</li>
+            <li>Bouton & lien WhatsApp direct</li>
+            <li>SEO de base et mise en ligne</li>
+            <li>Livraison en 5 à 7 jours</li>
+          </ul>
+          <a class="btn btn-whatsapp" target="_blank" rel="noopener" href="https://wa.me/221774952462?text=Bonjour%20Y8Y%20Digital%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20Pack%20Essentiel%20(75%20000%20FCFA).">Choisir Pack Essentiel</a>
+        </div>
+        <div class="price-card featured">
+          <div>
+            <span class="tag">Pack Croissance</span>
+            <h3 style="margin-top:10px;">Catalogue / Mini-app</h3>
+          </div>
+          <div class="price">100 000 FCFA</div>
+          <ul>
+            <li>Tout le Pack Essentiel</li>
+            <li>Catalogue produits/services filtrable</li>
+            <li>Commande ou devis WhatsApp pré-rempli</li>
+            <li>Optimisation vitesse & mobile</li>
+          </ul>
+          <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/221774952462?text=Bonjour%20Y8Y%20Digital%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20Pack%20Croissance%20(100%20000%20FCFA).">Choisir Pack Croissance</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="methode">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Comment on travaille</h2>
+          <p>Un processus simple, rapide et sans surprise.</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Aperçu / Maquette</h3>
+          <p style="color:var(--muted);">Validation du cadrage et d'un premier aperçu visuel avant engagement.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Acompte 50 % & Création</h3>
+          <p style="color:var(--muted);">Développement rapide avec intégration mobile et WhatsApp.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Mise en ligne & Solde</h3>
+          <p style="color:var(--muted);">Vérification finale, publication et remise clé en main en 5–10 jours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <div>
+          <h2>Prêt à lancer votre site avec Y8Y Digital ?</h2>
+          <p style="color:var(--muted);">Contact direct : <strong>+221 77 495 24 62</strong> • <strong>motivationy8y@gmail.com</strong></p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a class="btn btn-whatsapp" target="_blank" rel="noopener" href="https://wa.me/221774952462?text=Bonjour%20Y8Y%20Digital%2C%20je%20souhaite%20lancer%20mon%20projet%20web.">Discuter sur WhatsApp</a>
+          <a class="btn btn-outline" href="mailto:motivationy8y@gmail.com?subject=Projet%20Web%20-%20Y8Y%20Digital">Envoyer un e-mail</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Y8Y Digital — Studio Web & Tech</span>
+      <span>motivationy8y@gmail.com • +221 77 495 24 62</span>
+    </div>
+  </footer>
+
+  <!-- Modal Démo Interactive -->
+  <div class="modal-backdrop" id="demo-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <span class="tag tag-demo">Démo interactive</span>
+          <h3 id="modal-title" style="margin-top:4px;">Prototype</h3>
+        </div>
+        <button class="btn btn-outline" id="close-modal">Fermer la démo</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer">
+        <a class="btn btn-whatsapp" id="modal-wa" target="_blank" rel="noopener" href="https://wa.me/221774952462">Je veux un site comme ça (WhatsApp)</a>
+        <button class="btn btn-outline" id="close-modal-2">Fermer la démo</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WA_BASE = "https://wa.me/221774952462?text=";
+    const projects = [
+      {
+        id: "salon",
+        category: "vitrine",
+        categoryLabel: "Site Vitrine",
+        title: "Vitrine Salon & Institut de beauté",
+        desc: "Présentation des prestations, tarifs clairs et réservation WhatsApp instantanée.",
+        waMsg: "Bonjour Y8Y Digital, je veux un site vitrine comme la démo Salon / Institut de beauté."
+      },
+      {
+        id: "catalogue",
+        category: "catalogue",
+        categoryLabel: "Catalogue Produits",
+        title: "Catalogue Boutique / Commerce local",
+        desc: "Grille de produits filtrable par catégorie avec commande WhatsApp pré-remplie en FCFA.",
+        waMsg: "Bonjour Y8Y Digital, je veux un catalogue boutique comme la démo Commerce local."
+      },
+      {
+        id: "cabinet",
+        category: "cabinet",
+        categoryLabel: "Cabinet / PME",
+        title: "Site Cabinet / PME de services",
+        desc: "Positionnement sobre et crédible avec demande de devis structurée vers WhatsApp.",
+        waMsg: "Bonjour Y8Y Digital, je veux un site corporate comme la démo Cabinet / PME."
+      },
+      {
+        id: "facturation",
+        category: "app",
+        categoryLabel: "Mini-app Web",
+        title: "Mini-app Facturation & Devis FCFA",
+        desc: "Interface légère pour ajouter des lignes de facturation et basculer le statut Payé / En attente.",
+        waMsg: "Bonjour Y8Y Digital, je veux une mini-app web comme la démo Facturation & Devis FCFA."
+      }
+    ];
+
+    const grid = document.getElementById("projects-grid");
+    const filters = document.getElementById("filters");
+    const modal = document.getElementById("demo-modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalBody = document.getElementById("modal-body");
+    const modalWa = document.getElementById("modal-wa");
+
+    function renderProjects(filter = "all") {
+      const list = filter === "all" ? projects : projects.filter(p => p.category === filter);
+      grid.innerHTML = list.map(p => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="tag">${p.categoryLabel}</span>
+              <span class="tag tag-demo">Démo interactive</span>
+            </div>
+            <h3>${p.title}</h3>
+            <p>${p.desc}</p>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary" onclick="openDemo('${p.id}')">Tester la démo interactive</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    filters.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProjects(btn.dataset.filter);
+    });
+
+    function openDemo(id) {
+      const project = projects.find(p => p.id === id);
+      if (!project) return;
+      modalTitle.textContent = project.title;
+      modalWa.href = WA_BASE + encodeURIComponent(project.waMsg);
+
+      if (id === "salon") {
+        modalBody.innerHTML = `
+          <div class="demo-box">
+            <h4>Réservation Express — Atelier Lumière</h4>
+            <p style="color:var(--muted);font-size:0.9rem;">Choisissez une prestation et un créneau pour générer le message WhatsApp.</p>
+            <div class="demo-grid">
+              <div><label style="font-size:0.85rem;font-weight:600;">Prestation</label>
+                <select id="salon-service">
+                  <option>Brushing & Soin — 15 000 FCFA</option>
+                  <option>Manucure Gel — 12 000 FCFA</option>
+                  <option>Pack Éclat Complet — 25 000 FCFA</option>
+                </select>
+              </div>
+              <div><label style="font-size:0.85rem;font-weight:600;">Créneau souhaité</label>
+                <input id="salon-time" type="text" value="Demain 15h00" />
+              </div>
+            </div>
+            <div style="margin-top:14px;">
+              <a id="salon-wa-btn" class="btn btn-whatsapp" target="_blank" rel="noopener" href="#">Envoyer la réservation sur WhatsApp</a>
+            </div>
+          </div>`;
+        const updateSalon = () => {
+          const s = document.getElementById("salon-service").value;
+          const t = document.getElementById("salon-time").value;
+          document.getElementById("salon-wa-btn").href = WA_BASE + encodeURIComponent(`Bonjour, je souhaite réserver : ${s} (${t}).`);
+        };
+        updateSalon();
+        document.getElementById("salon-service").onchange = updateSalon;
+        document.getElementById("salon-time").oninput = updateSalon;
+      }
+
+      if (id === "catalogue") {
+        const items = [
+          { name: "Sneakers Urbaines", cat: "Chaussures", price: "28 000 FCFA" },
+          { name: "Sac Minimaliste", cat: "Accessoires", price: "18 500 FCFA" },
+          { name: "Hoodie Coton", cat: "Mode", price: "22 000 FCFA" },
+          { name: "Montre Acier", cat: "Accessoires", price: "35 000 FCFA" }
+        ];
+        modalBody.innerHTML = `
+          <div class="demo-box">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
+              <h4>Catalogue Boutique — Aperçu Client</h4>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="filter-btn active cat-btn" data-cat="all">Tout</button>
+                <button class="filter-btn cat-btn" data-cat="Mode">Mode</button>
+                <button class="filter-btn cat-btn" data-cat="Chaussures">Chaussures</button>
+                <button class="filter-btn cat-btn" data-cat="Accessoires">Accessoires</button>
+              </div>
+            </div>
+            <div class="demo-grid" id="cat-list"></div>
+          </div>`;
+        const drawCat = (cat) => {
+          const filtered = cat === "all" ? items : items.filter(i => i.cat === cat);
+          document.getElementById("cat-list").innerHTML = filtered.map(i => `
+            <div class="demo-item">
+              <span class="tag">${i.cat}</span>
+              <h4 style="margin-top:8px;">${i.name}</h4>
+              <p style="font-weight:700;color:var(--blue);margin:6px 0 10px;">${i.price}</p>
+              <a class="btn btn-whatsapp" style="padding:8px 12px;font-size:0.85rem;" target="_blank" rel="noopener" href="${WA_BASE + encodeURIComponent(`Bonjour, je veux commander : ${i.name} (${i.price}).`)}">Commander WhatsApp</a>
+            </div>
+          `).join("");
+        };
+        drawCat("all");
+        modalBody.querySelectorAll(".cat-btn").forEach(b => {
+          b.onclick = () => {
+            modalBody.querySelectorAll(".cat-btn").forEach(x => x.classList.remove("active"));
+            b.classList.add("active");
+            drawCat(b.dataset.cat);
+          };
+        });
+      }
+
+      if (id === "cabinet") {
+        modalBody.innerHTML = `
+          <div class="demo-box">
+            <h4>Demande de Devis — Cabinet Conseil & Audit</h4>
+            <div class="demo-grid">
+              <div><label style="font-size:0.85rem;font-weight:600;">Entreprise</label><input id="cab-name" type="text" placeholder="Ex: Cabinet Teranga" /></div>
+              <div><label style="font-size:0.85rem;font-weight:600;">Besoin principal</label>
+                <select id="cab-need">
+                  <option>Audit & structuration</option>
+                  <option>Accompagnement fiscal / PME</option>
+                  <option>Site vitrine institutionnel</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top:14px;">
+              <a id="cab-btn" class="btn btn-primary" target="_blank" rel="noopener" href="#">Envoyer la demande sur WhatsApp</a>
+            </div>
+          </div>`;
+        const updateCab = () => {
+          const n = document.getElementById("cab-name").value || "Mon entreprise";
+          const b = document.getElementById("cab-need").value;
+          document.getElementById("cab-btn").href = WA_BASE + encodeURIComponent(`Bonjour, demande de devis pour ${n} — Besoin : ${b}.`);
+        };
+        updateCab();
+        document.getElementById("cab-name").oninput = updateCab;
+        document.getElementById("cab-need").onchange = updateCab;
+      }
+
+      if (id === "facturation") {
+        const rows = [
+          { client: "Boutique Almadies", amount: "100 000 FCFA", paid: true },
+          { client: "Cabinet Mermoz", amount: "75 000 FCFA", paid: false }
+        ];
+        modalBody.innerHTML = `
+          <div class="demo-box">
+            <h4>Mini-app Facturation Rapide (FCFA)</h4>
+            <div class="demo-grid">
+              <input id="inv-client" type="text" placeholder="Nom du client" />
+              <input id="inv-amount" type="text" placeholder="Montant (ex: 75 000 FCFA)" />
+              <button class="btn btn-primary" id="inv-add" type="button">Ajouter facture</button>
+            </div>
+            <table>
+              <thead><tr><th>Client</th><th>Montant</th><th>Statut</th><th>Action</th></tr></thead>
+              <tbody id="inv-body"></tbody>
+            </table>
+          </div>`;
+        const drawInv = () => {
+          document.getElementById("inv-body").innerHTML = rows.map((r, idx) => `
+            <tr>
+              <td>${r.client}</td>
+              <td>${r.amount}</td>
+              <td><span class="badge-status ${r.paid ? "paid" : "pending"}">${r.paid ? "Payé" : "En attente"}</span></td>
+              <td><button class="btn btn-outline" style="padding:5px 10px;font-size:0.8rem;" onclick="toggleInv(${idx})">Basculer</button></td>
+            </tr>
+          `).join("");
+        };
+        window.toggleInv = (idx) => { rows[idx].paid = !rows[idx].paid; drawInv(); };
+        drawInv();
+        document.getElementById("inv-add").onclick = () => {
+          const client = document.getElementById("inv-client").value.trim();
+          const amount = document.getElementById("inv-amount").value.trim();
+          if (!client || !amount) return;
+          rows.unshift({ client, amount, paid: false });
+          document.getElementById("inv-client").value = "";
+          document.getElementById("inv-amount").value = "";
+          drawInv();
+        };
+      }
+
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+    document.getElementById("close-modal").onclick = closeModal;
+    document.getElementById("close-modal-2").onclick = closeModal;
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+    renderProjects();
+  </script>
+</body>
+</html>
